@@ -1,0 +1,30 @@
+server:
+  port: ":8080"
+  name: "order-service"
+  nodeId: 1
+
+kafka:
+  brokers:
+    - "117.72.159.185:9092"
+  client_id: "order-service-p1"
+  kafka_version: "3.2.0"
+  timeout: 5s
+  required_acks: -1
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: ""
+  pool_size: 100
+  dial_timeout: 20
+
+mysql:
+  dsn: "luoleixi:lizhe2531@tcp(117.72.159.185:3306)/order_service?charset=utf8mb4&parseTime=True&loc=Local"
+  max_open_conns: 200
+  max_idle_conns: 50
+  conn_max_lifetime: 1h
+
+seckill:
+  order_topic: "seckill_order"
+  order_group: "order_service_group"
+  inventory_deduct : "inventory_deduct"
+  max_quantity: 1

@@ -1,0 +1,19 @@
+server:
+  port: ":8081"
+  name: "promo-service"
+
+redis :
+  addr: "127.0.0.1:6379"
+  password: ""
+  pool_size: 100
+  dial_timeout: 20
+
+mysql:
+  dsn: "luoleixi:lizhe2531@tcp(117.72.159.185:3306)/promo_sevice?charset=utf8mb4&parseTime=True&loc=Local"
+  max_open_conns: 200
+  max_idle_conns: 50
+  conn_max_lifetime: 1h
+
+seckill:
+  token_salt: "v8b2_#k9@P1!zQ7x"
+  url_timeout: 60             

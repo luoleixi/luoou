@@ -1,0 +1,34 @@
+server:
+  port : ":8082"
+  name : "payment-service"
+
+kafka:
+  brokers:
+    - "117.72.159.185:9092"
+  client_id: "order-service-p1"
+  kafka_version: "3.2.0"
+  timeout: 5s
+  required_acks: -1
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: ""
+  pool_size: 100
+  dial_timeout: 20
+
+mysql:
+  dsn: "luoleixi:lizhe2531@tcp(117.72.159.185:3306)/payment_service?charset=utf8mb4&parseTime=True&loc=Local"
+  max_open_conns: 200
+  max_idle_conns: 50
+  conn_max_lifetime: 1h
+
+alipay :
+  app_id : "9021000161699845"
+  private_key : "MIIEpQIBAAKCAQEAm7rNRsX5Tx117pErEoV8bnTMdNBN0fitwWrmiCum/Ce62hT5VJGdS3vDvOZfHTQEQ79Yw871ZsbUfHAZM/o6ECNQKJU8RK1jUXnWHgRK8lJLgvieOlqFCbzNlBaMOqRf1uiv6Uix5Es/ZesCj9F9Xx0eQ+QkaRVBrVTTkuaheimp76COpL3nL/sJus+DL8Jgu3d6GoIJHi0iCmhCKmtv0fGClgs/3TyzlNd2zrUI5eRjVdxByj/l+JP11PmaLntEBWYgv5DQVxOL+3EWTq1jC2N0mGE1gQ6OYB3h7o6WmHUn7/i3D7es0vFoN2LWGXBRrmc7v9pLnVRXvTMtvFAU/QIDAQABAoIBACaHIr49wJ54NXMeaz+b0tso/mRwHLC0C5jsr7hExH1h/vJxefYYSIgiSJz1idaZxexU7MsU6tXQn0ViHnojkDXp5q0DrvN2yjmgIP8wJLKq9Y+jntHlD0EHev0GTw87F5L94neeypQmobq/V9TpCVF8zL4TNYbiAWu2rtmLQawNO5qLxhXJlTSmGmg0BCwLS0CeFYq3TrOALPJWU38/1CLgoNX/6GrS8CgOTubnFaxIFmHhVPkydRaWPcwjP6T0t2V6J0F9avPo4g3qLabSzWLWL0mUzKDN7lrEjTDpaIbPpmdKuqqdUatCQ7TDRdVsqDWWfUFKx4n7L47iBJ3qAqkCgYEA2Y0lrSN23MmT1Hn+EjOJocefYoEnA73ln0gJW2cB0ptS5BVSN8rbUCNe9TiIiMDFs/4EfimU36J3Hj9X/gOYR9aQe2GitXzTWMLyB1RqGCdrGSzrZqX84C5AXg1hhJw8qv9n/IvKhDF2htjG+1RKmJIyCngflWniBD9COg9U+n8CgYEAt0CbZVk+BnsQ26meHyqmNIR674OuDD9MZfPNHCr3YDnMADG0KXgqVUfgKRZAw6sDS+/s4Eqw7N5JO/a/ZCVCmL3rhIgjhvwq8up+8GUFDLhGASyutShk1nH8NZNT41dyGRuej2wV47AJ0S+C1e1+74vS4MK5RxE0eQllEh4dGoMCgYEA0tv01aDXF16l0z6+nKOpVc3nVRF7YCwRwNWQhDAN2zTDHeDwhLUw5rax1hqKc4ns1e1yK1pgOnX84KtivQh887wq4/uZOjEXpCOndKVEA89JBei87QwbUqphpwdvKppITzEod+aCTqimikLYckeb2c9xgyY07pvm/ljV9vJfWj8CgYEAgOrRp539tZ90P6R3GePuIzokJkXT9se9HmhCnpNXjnl6m5Rb82SXG4HCIAWIsF6ppg127l99UlYa3TV8dZ6E2GGbw5PmsnrKWDRB8yqOP+GPVhoyGj39mqN709D+jgwht6onhSx7xb89WM181LUMvMb4Jqi2oVloOdIzKWjH/rMCgYEAyi8K7Fa0fzQFiuhqcOXctKz3r3CfGL2bzkAHl1IB7GQqKUZvyXzz8JnNCmIFSeOsvp0vclPfUdCSre6epOKGJydjYo/XOMVNMax1TamQFxsLVM4P2Ui8UzOB+hWZmPvRxK6AOlWBu/s5u88lTHsGrNizLI4L4U7xkUUc2DHvBT0="
+  public_key : "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoj1bw7qebvolIr5ijXmGY5dcDIxKaLpzg/CVVwjXWkRWdoU58sOrUERNwTkqdkqbiouPl+QhaLm6GZJxt+qwaVt019aTPxNQ2WCzcsJok/7uGM+VjdbWyJwOkqpEgucGVZlOSET5pYAtgt4B6un8U2yhfYu2t6Wl3qLDNs6KHpYtL7A43oMh2UOQZUM05m2z9hsRLcYEqX0e383vpyLgPMbw2FzdoTOFNUO05w1BsynZN808wMOtF4zbgGihYE+RX/zQo3zwW7TyB2cgGw+HmjUo07hCRz0X1IFoEJ8J2PdWUFr2Dh3f+2D7SSjzTt9P//cuyTRFJyEJw9bSUf4OWwIDAQAB"
+  notify_url : "https://raymond-remittable-shizuko.ngrok-free.dev/api/v1/pay/callback/alipay"
+  gateway_url: "https://openapi-sandbox.dl.alipaydev.com/gateway.do"
+
+payment :
+  payment_topic : "payment_notify"
+  payment_group : "payment_service_group"
