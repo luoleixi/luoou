@@ -129,11 +129,11 @@ func (s *AlipayService) HandleNotify(ctx context.Context, notifyData map[string]
 }
 
 func (s *AlipayService) execAutoRefund(ctx context.Context, orderSn, tradeNo string, callbackAmount float64, reason string) {
-	refundSn := ""
+	refundSn := utils.GenerateRefundSn()
 	refund := &model.RefundRecord{
-		ID:                   "",
+		ID:                   utils.GeneratePaymentId(),
 		OrderSn:              orderSn,
-		ReundSn:              refundSn,
+		RefundSn:             refundSn,
 		PaymentTransactionSn: tradeNo,
 		RefundAmount:         callbackAmount,
 		RefundStatus:         0,

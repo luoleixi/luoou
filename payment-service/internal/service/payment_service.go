@@ -6,6 +6,7 @@ import (
 	"luoou/payment-service/internal/client"
 	"luoou/payment-service/internal/model"
 	"luoou/payment-service/internal/repository"
+	"luoou/payment-service/internal/utils"
 	"time"
 )
 
@@ -25,10 +26,11 @@ type PayInitiateResp struct {
 	PayURL    string `json:"pay_url"`
 }
 
-func NewPaymentService(repo *repository.PaymentRepository, alipaySvc *AlipayService) *PaymentService {
+func NewPaymentService(repo *repository.PaymentRepository, alipaySvc *AlipayService, orderClient *client.OrderClient) *PaymentService {
 	return &PaymentService{
-		repo:      repo,
-		alipaySvc: alipaySvc,
+		repo:        repo,
+		alipaySvc:   alipaySvc,
+		OrderClient: orderClient,
 	}
 }
 
@@ -42,24 +44,23 @@ func (s *PaymentService) InitiatePay(ctx context.Context, req *PayInitiateReq, u
 	}
 
 	transaction := &model.PaymentTransaction{
-		ID:                "",
+		ID:                utils.GeneratePaymentId(),
 		OrderSn:           order.OrderSn,
 		UID:               uid,
 		PaymentMethod:     int8(req.PaymentMethod),
 		TransactionStatus: 0,
 		Amount:            order.Amount,
 	}
-	transaction, err = s.repo.CreatTransaction(ctx, transaction)
-	if err != nil {
-		return nil, err
-	}
-	//更新为支付失败
-
 	now := time.Now()
 	expirTime := order.CreateTime.Add(15 * time.Minute)
 	remainingSeconds := expirTime.Sub(now).Seconds()
 	if remainingSeconds <= 0 {
 		return nil, apperr.Newf(apperr.ErrBusinessConflict, "订单已超过15分钟支付时限，请重新下单")
+	}
+
+	transaction, err = s.repo.CreateTransaction(ctx, transaction)
+	if err != nil {
+		return nil, err
 	}
 	//对接第三方支付
 	payURL, err := s.alipaySvc.GeneratePayURL(ctx, transaction, order)

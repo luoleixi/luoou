@@ -14,6 +14,7 @@ type Config struct {
 	Redis        redis.Config `mapstructure:"redis"`
 	Mysql        mysql.Config `mapstructure:"mysql"`
 	AlipayConfig AlipayConfig `mapstructure:"alipay"`
+	Payment      Payment      `mapstructure:"payment"`
 }
 
 type Server struct {
@@ -43,7 +44,7 @@ func Init() {
 	v.AddConfigPath("./payment-service/config")
 	v.AddConfigPath(".")
 	if err := v.ReadInConfig(); err != nil {
-		log.Fatalln("failed to read config file: %w", err)
+		log.Fatalf("failed to read config file: %v\n", err)
 	}
 	if err := v.Unmarshal(&Global); err != nil {
 		log.Fatalln("failed to unmarshal config: %v", err)

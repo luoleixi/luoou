@@ -41,11 +41,11 @@ func (c *OrderClient) GetOrderDetails(ctx context.Context, orderSn string, uid s
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode != http.StatusOK {
-		return nil, apperr.Newf(apperr.ErrServiceUnavailable, "订单服务异常")
-	}
 	if resp.StatusCode == http.StatusNotFound {
 		return nil, apperr.Newf(apperr.ErrBusinessNotFound, "订单不存在")
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, apperr.Newf(apperr.ErrServiceUnavailable, "订单服务异常")
 	}
 
 	var result struct {

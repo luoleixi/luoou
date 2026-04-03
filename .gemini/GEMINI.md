@@ -1,0 +1,2 @@
+- 技术栈为gin + gorm + kafka + redis + mysql
+- go.mod 不需要阅读

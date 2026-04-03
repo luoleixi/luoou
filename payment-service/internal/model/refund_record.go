@@ -5,7 +5,7 @@ import "time"
 type RefundRecord struct {
 	ID                   string    `gorm:"column:id"`
 	OrderSn              string    `gorm:"column:order_sn"`
-	ReundSn              string    `gorm:"column:reund_sn"`
+	RefundSn             string    `gorm:"column:refund_sn"`
 	PaymentTransactionSn string    `gorm:"column:payment_transaction_sn"`
 	RefundAmount         float64   `gorm:"column:refund_amount"`
 	RefundStatus         int8      `gorm:"column:refund_status"`

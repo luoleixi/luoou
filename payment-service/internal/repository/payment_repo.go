@@ -25,7 +25,7 @@ func NewPaymentRepository(db *gorm.DB, producer *mq.Producer, payment *config.Pa
 	}
 }
 
-func (r *PaymentRepository) CreatTransaction(ctx context.Context, transaction *model.PaymentTransaction) (*model.PaymentTransaction, error) {
+func (r *PaymentRepository) CreateTransaction(ctx context.Context, transaction *model.PaymentTransaction) (*model.PaymentTransaction, error) {
 	// 使用 Clause 实现 "存在即获取，不存在即创建" 的原子操作
 	// OnConflict 定义了当 order_sn 冲突时，不执行插入操作
 	err := r.db.WithContext(ctx).
